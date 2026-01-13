@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio</title>
+    <link rel="stylesheet" href="diseño.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="w-full bg-white">
+        <div class="px-4 box-border">
+            <div class="py-0 px-0 my-0 mx-0 flex w-full justify-between">
+                <h1 class="text-4xl">App</h1>
+                <button
+                    id="btnCerrarSesion"
+                    class="bg-blue-600 text-white rounded text-sm p-2 mt-2"
+                    >
+                    Cerrar Sesion
+                </button>
+            </div>
+            <form id="userForm">
+                <h2 class="mb-2 justify-self-center">Registrar Usuario</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-2">
+                    <div class="w-full">
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre"
+                            class="bg-neutral-secondary-medium border text-heading text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs"
+                            placeholder="Nombre" />
+                    </div>
+    
+                    <div class="w-full">
+                        <input 
+                            type="text" 
+                            id="apellido" 
+                            name="apellido"
+                            class="bg-neutral-secondary-medium border text-heading text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs"
+                            placeholder="Apellido" />
+                    </div>
+    
+                    <div class="w-full">
+                        <input 
+                            type="text" 
+                            id="correo" 
+                            name="correo"
+                            class="bg-neutral-secondary-medium border text-heading text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs"
+                            placeholder="Correo" />
+    
+                    </div>
+    
+                    <div class="w-full">
+                        <input 
+                            type="text" 
+                            id="telefono" 
+                            name="telefono"
+                            class="bg-neutral-secondary-medium border text-heading text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs"
+                            placeholder="Telefono" />
+                    </div>
+    
+                    <div class="w-full">
+                        <input 
+                            type="text" 
+                            id="cedula" 
+                            name="cedula"
+                            class="bg-neutral-secondary-medium border text-heading text-sm rounded-lg focus:ring-brand focus:border-brand block w-full px-2.5 py-2 shadow-xs"
+                            placeholder="Cedula" />
+                    </div> 
+    
+                </div>
+                <div class="flex justify-center items-center content-center">
+                    <button type="submit" class="bg-blue-600 text-white rounded text-sm p-2">Registrar</button>
+                </div>
+            </form>
+        </div>
+        <br>
+        <div class="py-0 px-0 mx-0 my-0">
+            <input 
+            type="text"
+            id="buscador"
+            name="buscador"
+            class="w-[40%] ml-2 border text-heading text-sm rounded-md focus:ring-brand focus:border-brand block px-2 py-1 shadow-xs"
+            placeholder="Buscar Cliente" required 
+            />
+            <div class="relative max-h-[300px] overflow-y-auto overflow-x-auto border my-2 mx-2 rounded-lg">
+                <table class="w-full text-left rtl:text-right text-body">
+                    <thead class="sticky top-0 z-10 text-xs text-body bg-white">
+                        <tr class="text-center">
+                            <th class="px-3 py-2">Nombre</th>
+                            <th class="px-3 py-2">Apellido</th>
+                            <th class="px-3 py-2">Correo</th>
+                            <th class="px-3 py-2">Telefono</th>
+                            <th class="px-3 py-2">Cedula</th>
+                            <th class="px-3 py-2">Placa</th>
+                            <th class="px-3 py-2">Fecha Creacion</th>
+                            <th class="px-3 py-2">Hora</th>
+                            <th class="px-3 py-2">Fecha Vencimiento</th>
+                            <th class="px-3 py-2">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center" id="tbodyUsuarios"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="modalPlaca" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+            <div class="bg-white rounded-xl p-6 w-full max-w-md">
+                <h3 class="text-lg font-medium mb-4 text-center">Asignar placa</h3>
+                <p id="parrafoPlaca"></p>
+                <form id="formPlaca">
+                    <input type="text" id="placaInput" placeholder="ABC123" class="w-full mb-4">
+
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="cerrarModal">Cancelar</button>
+                        <button type="submit">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/consultas.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.5.2/flowbite.min.js"></script>
+</body>
+
+</html>
